@@ -1,5 +1,5 @@
-# YourCompany Room Analytics Script - COMPLETE FINAL VERSION
-# Multi-Location: College Station & Northridge Offices
+# Enterprise Room Analytics Script - COMPLETE FINAL VERSION
+# UPDATE: Multi-Location room analytics - configure your office locations below
 # Historical Scheduling Assistant with Outlook-style Grid View
 
 param(
@@ -12,9 +12,9 @@ $Error.Clear()
 
 Write-Host @"
 ╔═══════════════════════════════════════════════════════╗
-║   YOURCOMPANY ROOM ANALYTICS - FINAL VERSION            ║
+║   ENTERPRISE ROOM ANALYTICS - FINAL VERSION          ║
 ║   Historical Scheduling Assistant                    ║
-║   College Station & Northridge Locations             ║
+║   Multi-Location Room Analysis                       ║
 ║   Created by Tech & Analytics                        ║
 ╚═══════════════════════════════════════════════════════╝
 "@ -ForegroundColor Cyan
@@ -66,7 +66,9 @@ foreach ($module in $requiredModules) {
 }
 
 # Define ALL rooms for both locations
-$collegeStationRooms = @(
+# UPDATE: Configure your office locations and room mailbox addresses below
+# Replace location names, room names, email addresses, and capacities with your own
+$location1Rooms = @(
     @{
         Name = "Main Conference Room"
         Email = "conferenceroom1@yourdomain.com"
@@ -90,7 +92,7 @@ $collegeStationRooms = @(
     }
 )
 
-$northridgeRooms = @(
+$location2Rooms = @(
     @{
         Name = "Conference Room B"
         Email = "conferenceroom2@yourdomain.com"
@@ -114,9 +116,10 @@ $northridgeRooms = @(
     }
 )
 
+# UPDATE: Map your location names to their room arrays
 $allRooms = @{
-    "College Station" = $collegeStationRooms
-    "Northridge" = $northridgeRooms
+    "Location 1" = $location1Rooms    # UPDATE: Your first office location name
+    "Location 2" = $location2Rooms    # UPDATE: Your second office location name
 }
 
 Write-Host "`nCONFIGURED LOCATIONS & ROOMS:" -ForegroundColor Yellow
@@ -457,7 +460,7 @@ function Generate-SampleData {
         if ($d.DayOfWeek -in @('Tuesday','Wednesday','Thursday')) {
             
             # Add recurring meetings
-            if ($Location -eq "College Station" -and $d.DayOfWeek -eq 'Tuesday') {
+            if ($Location -eq "Location 1" -and $d.DayOfWeek -eq 'Tuesday') {
                 $bookings += @{
                     Room = "Huddle Room B"
                     MeetingName = "Tech & Analytics Daily Stand Up"
@@ -1108,8 +1111,8 @@ $htmlContent = @"
         <div class="control-group">
             <label>Office Location</label>
             <div class="location-toggle">
-                <button class="location-btn active" onclick="setLocation('College Station')">College Station</button>
-                <button class="location-btn" onclick="setLocation('Northridge')">Northridge</button>
+                <button class="location-btn active" onclick="setLocation('Location 1')">Location 1</button>
+                <button class="location-btn" onclick="setLocation('Location 2')">Location 2</button>
             </div>
         </div>
         
@@ -1151,7 +1154,7 @@ $htmlContent = @"
         window.analyticsData = $jsonData;
         
         let currentTab = 'scheduler';
-        let currentLocation = 'College Station';
+        let currentLocation = 'Location 1';
         let currentTimezone = 'CST';
         let selectedDateIdx = 0;
         let selectedDay = 'Tuesday';
@@ -1464,6 +1467,7 @@ $htmlContent = @"
 
 # Save the file
 $timestamp = Get-Date -Format 'yyyyMMdd_HHmmss'
+# UPDATE: Your company name for the output file
 $dashboardFile = Join-Path $OutputPath "YourCompany_RoomAnalytics_$timestamp.html"
 
 try {

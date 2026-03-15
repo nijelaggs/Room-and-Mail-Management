@@ -2,6 +2,16 @@
 
 PowerShell scripts for managing Exchange Online room mailboxes, distribution lists, shared mailboxes, forwarding rules, and room analytics.
 
+---
+
+> **⚠️ IMPORTANT SECURITY NOTICE**
+>
+> This repository is provided as a framework and template. No sensitive information, credentials, API keys, tokens, or company-specific configurations are included. You will need to provide your own values for all authentication and environment-specific parameters before the scripts will function.
+>
+> The author does not accept responsibility for the handling, storage, or disclosure of any information deemed sensitive or confidential by your organization. For professional consultation and guided implementation, contact **nijelaggs@gmail.com** to schedule a call.
+
+---
+
 ## Scripts
 
 | Script | Description |
@@ -20,18 +30,32 @@ PowerShell scripts for managing Exchange Online room mailboxes, distribution lis
 
 - PowerShell 5.1 or later
 - **ExchangeOnlineManagement** module
+- **Microsoft.Graph.Authentication**, **Microsoft.Graph.Calendar**, **Microsoft.Graph.Users** modules (for `SetupAndRunAnalysis.ps1`)
 - Exchange Online admin permissions
 
-## Configuration
+## Configuration — Lines to Update
 
-These scripts are designed to be environment-agnostic. You will be prompted for any required values such as:
+Every line in the scripts requiring customization is marked with an `# UPDATE:` comment. Search for them:
 
-- Admin email address / UPN
-- Room mailbox identities
-- Distribution list names
-- Target mailbox addresses
+```powershell
+Get-ChildItem *.ps1 | ForEach-Object { Select-String -Path $_.FullName -Pattern "# UPDATE:" } | Format-Table Filename, LineNumber, Line
+```
 
-No hardcoded API keys, tenant IDs, or domain names are included. Update room definitions in `SetupAndRunAnalysis.ps1` to match your organization's conference rooms.
+### SetupAndRunAnalysis.ps1 — Required Configuration
+
+| Line(s) | What to Configure |
+|---------|-------------------|
+| 2 | Script header — your location names |
+| 70-71 | `$location1Rooms` — your first office's room mailbox emails, names, and capacities |
+| 95-115 | `$location2Rooms` — your second office's room mailbox emails, names, and capacities |
+| 119-122 | `$allRooms` — map your location names to room arrays |
+| 1471 | Output filename prefix — your company name |
+
+All other scripts prompt interactively for mailbox identities, email addresses, and distribution list names.
+
+## Contact
+
+For professional assistance with implementation, customization, or troubleshooting, contact **nijelaggs@gmail.com**. Setup consultations are available via scheduled call.
 
 ## License
 
